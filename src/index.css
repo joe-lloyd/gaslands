@@ -1,0 +1,357 @@
+/* Gaslands - Mad Max Wasteland Theme */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap");
+
+:root {
+  /* Wasteland Color Palette */
+  --rust: #8b4513;
+  --rust-dark: #5c2e0f;
+  --rust-light: #a0522d;
+  --sand: #d2b48c;
+  --sand-dark: #8b7355;
+  --blood-red: #8b0000;
+  --blood-red-bright: #dc143c;
+  --black: #0a0a0a;
+  --charcoal: #1a1a1a;
+  --smoke: #2a2a2a;
+  --steel: #4a4a4a;
+  --steel-light: #6a6a6a;
+  --warning-orange: #ff6b35;
+  --toxic-green: #4a7c59;
+
+  /* Typography */
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Rajdhani", sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Effects */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.7);
+  --glow-red: 0 0 10px var(--blood-red-bright);
+  --glow-orange: 0 0 10px var(--warning-orange);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--black) 0%, var(--charcoal) 100%);
+  color: var(--sand);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Gritty texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+#root {
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--warning-orange);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+h1 {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: var(--spacing-md);
+}
+
+h2 {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+h3 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+p {
+  line-height: 1.6;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Buttons */
+button,
+.btn {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--rust-dark) 0%, var(--rust) 100%);
+  color: var(--sand);
+  border: 2px solid var(--rust-light);
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+button::before,
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+button:hover,
+.btn:hover {
+  background: linear-gradient(135deg, var(--rust) 0%, var(--rust-light) 100%);
+  border-color: var(--warning-orange);
+  box-shadow: var(--shadow-lg), var(--glow-orange);
+  transform: translateY(-2px);
+}
+
+button:hover::before,
+.btn:hover::before {
+  left: 100%;
+}
+
+button:active,
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.danger {
+  background: linear-gradient(
+    135deg,
+    var(--blood-red) 0%,
+    var(--blood-red-bright) 100%
+  );
+  border-color: var(--blood-red-bright);
+}
+
+button.danger:hover {
+  box-shadow: var(--shadow-lg), var(--glow-red);
+}
+
+button.secondary {
+  background: linear-gradient(135deg, var(--steel) 0%, var(--steel-light) 100%);
+  border-color: var(--steel-light);
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: var(--spacing-sm);
+  background: var(--charcoal);
+  color: var(--sand);
+  border: 2px solid var(--steel);
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--warning-orange);
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.3);
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--smoke) 100%);
+  border: 2px solid var(--steel);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--rust) 0%,
+    var(--warning-orange) 50%,
+    var(--rust) 100%
+  );
+}
+
+.card:hover {
+  border-color: var(--rust-light);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+.mt-sm {
+  margin-top: var(--spacing-sm);
+}
+
+.mt-md {
+  margin-top: var(--spacing-md);
+}
+
+.mt-lg {
+  margin-top: var(--spacing-lg);
+}
+
+.mb-sm {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--spacing-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rust);
+  border: 2px solid var(--charcoal);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rust-light);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}

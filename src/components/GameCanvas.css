@@ -1,0 +1,34 @@
+.game-canvas {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.game-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: var(--spacing-sm);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.exit-btn {
+  pointer-events: all;
+  font-size: 1rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+#phaser-game {
+  width: 100%;
+  height: 100%;
+}
+
+#phaser-game canvas {
+  display: block;
+  margin: 0 auto;
+}

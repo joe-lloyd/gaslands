@@ -1,0 +1,206 @@
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.wasteland-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.title-section {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.game-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.title-main {
+  font-size: 6rem;
+  color: var(--warning-orange);
+  text-shadow: 
+    3px 3px 0 var(--blood-red),
+    6px 6px 10px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.1em;
+}
+
+.title-sub {
+  font-size: 2.5rem;
+  color: var(--rust-light);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.2em;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  color: var(--sand-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: var(--spacing-sm);
+}
+
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.menu-btn {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  font-size: 2rem;
+  padding: var(--spacing-md) var(--spacing-xl);
+}
+
+.btn-icon {
+  font-size: 2.5rem;
+}
+
+.teams-list {
+  width: 100%;
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: rgba(26, 26, 26, 0.6);
+  border: 2px solid var(--steel);
+  border-radius: 4px;
+}
+
+.teams-list h3 {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  color: var(--rust-light);
+}
+
+.no-teams {
+  text-align: center;
+  color: var(--steel-light);
+  font-style: italic;
+  padding: var(--spacing-lg);
+}
+
+.team-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.team-card {
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--smoke) 100%);
+  border: 2px solid var(--steel);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rust) 0%, var(--warning-orange) 100%);
+}
+
+.team-card:hover {
+  border-color: var(--warning-orange);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg), var(--glow-orange);
+}
+
+.team-card-header {
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--steel);
+}
+
+.team-card-header h4 {
+  font-size: 1.5rem;
+  color: var(--sand);
+  margin-bottom: var(--spacing-xs);
+}
+
+.team-sponsor {
+  font-size: 0.9rem;
+  color: var(--rust-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.team-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.team-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: var(--steel-light);
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  color: var(--warning-orange);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.footer {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--steel);
+}
+
+.credits {
+  color: var(--steel-light);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .title-main {
+    font-size: 4rem;
+  }
+  
+  .title-sub {
+    font-size: 1.8rem;
+  }
+  
+  .menu-btn {
+    font-size: 1.5rem;
+  }
+  
+  .team-cards {
+    grid-template-columns: 1fr;
+  }
+}

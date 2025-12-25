@@ -1,0 +1,144 @@
+.game-setup {
+  min-height: 100vh;
+  padding: var(--spacing-lg) 0;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.teams-selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.team-option {
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--steel);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.team-option:hover {
+  border-color: var(--rust-light);
+  transform: translateX(4px);
+}
+
+.team-option.selected {
+  border-color: var(--warning-orange);
+  background: rgba(255, 107, 53, 0.1);
+  box-shadow: var(--glow-orange);
+}
+
+.team-option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.team-option-header h3 {
+  font-size: 1.5rem;
+  color: var(--sand);
+  margin: 0;
+}
+
+.checkbox {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--steel);
+  background: var(--charcoal);
+  color: var(--warning-orange);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.team-option.selected .checkbox {
+  border-color: var(--warning-orange);
+  background: var(--warning-orange);
+  color: var(--black);
+}
+
+.team-option-details {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.9rem;
+  color: var(--steel-light);
+}
+
+.scenario-description {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid var(--warning-orange);
+  color: var(--sand-dark);
+  font-style: italic;
+}
+
+.summary-panel {
+  margin: var(--spacing-xl) 0;
+  background: linear-gradient(135deg, var(--rust-dark) 0%, var(--charcoal) 100%);
+  border-color: var(--rust);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--rust-light);
+}
+
+.summary-item .label {
+  font-size: 0.9rem;
+  color: var(--rust-light);
+  text-transform: uppercase;
+}
+
+.summary-item .value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--warning-orange);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--spacing-lg);
+  border-top: 2px solid var(--steel);
+}
+
+.actions button {
+  min-width: 300px;
+  font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-option-details {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+}
