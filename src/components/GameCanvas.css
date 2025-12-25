@@ -6,29 +6,49 @@
   background: var(--black);
 }
 
-.game-ui {
+/* Phaser Canvas Layer */
+#phaser-game {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  z-index: 100;
-  padding: var(--spacing-sm);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
-  pointer-events: none;
-}
-
-.exit-btn {
-  pointer-events: all;
-  font-size: 1rem;
-  padding: var(--spacing-xs) var(--spacing-sm);
-}
-
-#phaser-game {
   width: 100%;
   height: 100%;
+  z-index: 1;
 }
 
 #phaser-game canvas {
   display: block;
   margin: 0 auto;
 }
+
+/* React UI Overlay Layer */
+.react-ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none; /* Allow clicks to pass through to Phaser */
+}
+
+/* Top UI Bar */
+.game-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 101;
+  padding: var(--spacing-sm);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+  pointer-events: none;
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.exit-btn {
+  pointer-events: auto;
+  font-size: 1rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+

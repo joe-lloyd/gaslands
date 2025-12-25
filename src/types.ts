@@ -84,11 +84,116 @@ export interface GameSettings {
   customRules?: string[];
 }
 
+// Game runtime types
+export type GamePhase = "setup" | "gear" | "activation" | "cleanup" | "ended";
+
+export type ActionType =
+  | "move"
+  | "fire-weapon"
+  | "shift-gear"
+  | "hazard-check"
+  | "special-maneuver"
+  | "end-turn";
+
+export interface Action {
+  id: string;
+  type: ActionType;
+  name: string;
+  description: string;
+  cost?: number; // Hazard tokens or other cost
+  available: boolean;
+}
+
+export interface Position {
+  x: number;
+  y: number;
+}
+
+export interface VehicleGameState extends Vehicle {
+  // Runtime state
+  currentHull: number;
+  currentGear: number;
+  position: Position;
+  rotation: number; // degrees
+  hazardTokens: number;
+  isActive: boolean;
+  isDestroyed: boolean;
+  teamId: string;
+
+  // Status flags
+  hasMoved: boolean;
+  hasFired: boolean;
+  canActivate: boolean;
+}
+
+export interface GameState {
+  // Phase management
+  currentPhase: GamePhase;
+  turnNumber: number;
+
+  // Teams and vehicles
+  teams: Team[];
+  vehicles: VehicleGameState[];
+  activeVehicleId: string | null;
+  activeTeamId: string | null;
+
+  // Current vehicle details (for HUD)
+  currentGear: number;
+  hazardTokens: number;
+  availableActions: Action[];
+
+  // UI state
+  isPaused: boolean;
+  showingMenu: boolean;
+  selectedTargetId: string | null;
+
+  // Game settings
+  settings: GameSettings;
+}
+
 // Event bus event types
 export type EventBusEvents = {
+  // Team management
   "team:created": Team;
   "team:updated": Team;
+
+  // Game lifecycle
   "game:start": GameSettings;
+  "game:initialized": GameState;
   "game:end": { winner: string };
+  "game:pause": void;
+  "game:resume": void;
+
+  // Scene management
   "scene:change": { scene: string };
+
+  // Game state updates (Phaser → React)
+  "game:state-update": Partial<GameState>;
+  "game:vehicle-moved": {
+    vehicleId: string;
+    position: Position;
+    rotation: number;
+  };
+  "game:damage-taken": {
+    vehicleId: string;
+    damage: number;
+    remainingHull: number;
+  };
+  "game:gear-changed": { vehicleId: string; newGear: number };
+  "game:hazard-added": { vehicleId: string; count: number };
+  "game:turn-changed": { phase: GamePhase; turnNumber: number };
+  "game:vehicle-activated": { vehicleId: string };
+  "game:vehicle-destroyed": { vehicleId: string };
+
+  // Player actions (React → Phaser)
+  "player:select-vehicle": string; // vehicleId
+  "player:action": Action;
+  "player:move-vehicle": { vehicleId: string; template: string };
+  "player:fire-weapon": {
+    vehicleId: string;
+    weaponIndex: number;
+    targetId: string;
+  };
+  "player:shift-gear": { vehicleId: string; direction: "up" | "down" };
+  "player:end-turn": void;
 };
