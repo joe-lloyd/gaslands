@@ -159,6 +159,103 @@
   color: var(--warning-orange);
 }
 
+.vehicle-special-rules {
+  padding: var(--spacing-sm);
+  background: rgba(139, 69, 19, 0.15);
+  border: 1px solid var(--rust);
+  margin-top: var(--spacing-xs);
+}
+
+.special-rules-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--rust-light);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 700;
+}
+
+.special-rules-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.special-rule-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(139, 69, 19, 0.3);
+  color: var(--sand);
+  border: 1px solid var(--rust);
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+.vehicle-weapons-detail {
+  padding: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--steel);
+  margin-top: var(--spacing-xs);
+}
+
+.weapons-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--steel-light);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 700;
+}
+
+.weapons-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.weapon-detail-item {
+  padding: var(--spacing-xs);
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid var(--blood-red);
+}
+
+.weapon-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xs);
+}
+
+.weapon-detail-name {
+  font-weight: 700;
+  color: var(--sand);
+  font-size: 0.95rem;
+}
+
+.weapon-detail-facing {
+  font-size: 0.75rem;
+  color: var(--blood-red-bright);
+  text-transform: uppercase;
+  padding: 2px 6px;
+  background: rgba(139, 0, 0, 0.3);
+  border: 1px solid var(--blood-red);
+  border-radius: 3px;
+}
+
+.weapon-detail-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: var(--steel-light);
+}
+
+.weapon-special-rules {
+  font-size: 0.8rem;
+  color: var(--warning-orange);
+  font-style: italic;
+}
+
 .vehicle-loadout {
   display: flex;
   flex-direction: column;
@@ -227,6 +324,89 @@
   padding: var(--spacing-sm);
 }
 
+.vehicle-perks {
+  padding: var(--spacing-sm);
+  background: rgba(139, 69, 19, 0.15);
+  border: 1px solid var(--rust);
+  margin-top: var(--spacing-xs);
+}
+
+.perks-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--rust-light);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 700;
+}
+
+.perks-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.perk-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--rust);
+  color: var(--sand);
+  border: 1px solid var(--rust-light);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  cursor: help;
+  transition: all 0.3s ease;
+}
+
+.perk-tag:hover {
+  background: var(--rust-light);
+  box-shadow: var(--glow-orange);
+  transform: translateY(-2px);
+}
+
+.vehicle-upgrades {
+  padding: var(--spacing-sm);
+  background: rgba(255, 140, 0, 0.15);
+  border: 1px solid var(--warning-orange);
+  margin-top: var(--spacing-xs);
+}
+
+.upgrades-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--warning-orange);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 700;
+}
+
+.upgrades-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.upgrade-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--warning-orange);
+  color: var(--charcoal);
+  border: 1px solid var(--warning-orange);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  cursor: help;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.upgrade-tag:hover {
+  background: #ffa500;
+  box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+
+
 .actions {
   display: flex;
   gap: var(--spacing-md);
@@ -252,6 +432,10 @@
 
   .vehicles-grid {
     grid-template-columns: 1fr;
+  }
+
+  .vehicle-stats {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .actions {

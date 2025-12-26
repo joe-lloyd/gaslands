@@ -1,7 +1,12 @@
-import Phaser from 'phaser';
-import { eventBus } from '../../eventBus';
-import { getGameSettings } from '../../storage';
-import type { GameSettings, GameState, VehicleGameState, Action } from '../../types';
+import Phaser from "phaser";
+import { eventBus } from "../../eventBus";
+import { getGameSettings } from "../../storage";
+import type {
+  GameSettings,
+  GameState,
+  VehicleGameState,
+  Action,
+} from "../../types";
 
 export default class RaceScene extends Phaser.Scene {
   private gameSettings: GameSettings | null = null;
@@ -9,19 +14,19 @@ export default class RaceScene extends Phaser.Scene {
   private gameState: GameState | null = null;
 
   constructor() {
-    super({ key: 'RaceScene' });
+    super({ key: "RaceScene" });
   }
 
   create() {
     // Listen for game start event
-    eventBus.on('game:start', this.handleGameStart.bind(this));
+    eventBus.on("game:start", this.handleGameStart.bind(this));
 
     // Listen for player actions
-    eventBus.on('player:select-vehicle', this.handleSelectVehicle.bind(this));
-    eventBus.on('player:shift-gear', this.handleShiftGear.bind(this));
-    eventBus.on('player:action', this.handlePlayerAction.bind(this));
-    eventBus.on('game:pause', this.handlePause.bind(this));
-    eventBus.on('game:resume', this.handleResume.bind(this));
+    eventBus.on("player:select-vehicle", this.handleSelectVehicle.bind(this));
+    eventBus.on("player:shift-gear", this.handleShiftGear.bind(this));
+    eventBus.on("player:action", this.handlePlayerAction.bind(this));
+    eventBus.on("game:pause", this.handlePause.bind(this));
+    eventBus.on("game:resume", this.handleResume.bind(this));
 
     // Load settings from storage
     this.gameSettings = getGameSettings();
@@ -48,11 +53,11 @@ export default class RaceScene extends Phaser.Scene {
       .text(
         width / 2,
         height / 2,
-        'No game settings found.\\nReturn to menu and set up a game.',
+        "No game settings found.\\nReturn to menu and set up a game.",
         {
-          font: '24px monospace',
-          color: '#ff6b35',
-          align: 'center',
+          font: "24px monospace",
+          color: "#ff6b35",
+          align: "center",
         }
       )
       .setOrigin(0.5);
@@ -65,7 +70,7 @@ export default class RaceScene extends Phaser.Scene {
     const height = this.cameras.main.height;
 
     // Create wasteland background
-    this.cameras.main.setBackgroundColor('#2a1810');
+    this.cameras.main.setBackgroundColor("#2a1810");
 
     // Add sand texture effect
     const graphics = this.add.graphics();
@@ -99,9 +104,9 @@ export default class RaceScene extends Phaser.Scene {
     trackGraphics.lineStyle(3, 0xffffff, 1);
     trackGraphics.lineBetween(150, 150, 150, 200);
 
-    this.add.text(160, 165, 'START', {
-      font: 'bold 16px Arial',
-      color: '#ffffff',
+    this.add.text(160, 165, "START", {
+      font: "bold 16px Arial",
+      color: "#ffffff",
     });
   }
 
@@ -130,8 +135,8 @@ export default class RaceScene extends Phaser.Scene {
           yOffset - 5,
           `${vehicle.name} (${vehicle.type.name})`,
           {
-            font: '12px Arial',
-            color: '#ffffff',
+            font: "12px Arial",
+            color: "#ffffff",
           }
         );
 
@@ -146,7 +151,7 @@ export default class RaceScene extends Phaser.Scene {
 
     // Convert team vehicles to game state vehicles
     const vehicleStates: VehicleGameState[] = [];
-    
+
     this.gameSettings.teams.forEach((team, teamIndex) => {
       team.vehicles.forEach((vehicle) => {
         const sprite = this.vehicles.get(vehicle.id);
@@ -169,7 +174,7 @@ export default class RaceScene extends Phaser.Scene {
 
     // Create initial game state
     this.gameState = {
-      currentPhase: 'gear',
+      currentPhase: "gear",
       turnNumber: 1,
       teams: this.gameSettings.teams,
       vehicles: vehicleStates,
@@ -185,11 +190,11 @@ export default class RaceScene extends Phaser.Scene {
     };
 
     // Emit initial state to React
-    eventBus.emit('game:initialized', this.gameState);
+    eventBus.emit("game:initialized", this.gameState);
 
     // Activate first vehicle
     if (this.gameState.activeVehicleId) {
-      eventBus.emit('game:vehicle-activated', {
+      eventBus.emit("game:vehicle-activated", {
         vehicleId: this.gameState.activeVehicleId,
       });
     }
@@ -199,31 +204,31 @@ export default class RaceScene extends Phaser.Scene {
     // Return some basic actions for now
     return [
       {
-        id: 'move-straight',
-        type: 'move',
-        name: 'Move Straight',
-        description: 'Move forward in current gear',
+        id: "move-straight",
+        type: "move",
+        name: "Move Straight",
+        description: "Move forward in current gear",
         available: true,
       },
       {
-        id: 'move-left',
-        type: 'move',
-        name: 'Turn Left',
-        description: 'Turn left and move',
+        id: "move-left",
+        type: "move",
+        name: "Turn Left",
+        description: "Turn left and move",
         available: true,
       },
       {
-        id: 'move-right',
-        type: 'move',
-        name: 'Turn Right',
-        description: 'Turn right and move',
+        id: "move-right",
+        type: "move",
+        name: "Turn Right",
+        description: "Turn right and move",
         available: true,
       },
       {
-        id: 'end-activation',
-        type: 'end-turn',
-        name: 'End Activation',
-        description: 'Finish this vehicle\\'s turn',
+        id: "end-activation",
+        type: "end-turn",
+        name: "End Activation",
+        description: "Finish this vehicle's turn",
         available: true,
       },
     ];
@@ -240,8 +245,8 @@ export default class RaceScene extends Phaser.Scene {
     this.gameState.hazardTokens = vehicle.hazardTokens;
     this.gameState.availableActions = this.getAvailableActions();
 
-    eventBus.emit('game:vehicle-activated', { vehicleId });
-    eventBus.emit('game:state-update', {
+    eventBus.emit("game:vehicle-activated", { vehicleId });
+    eventBus.emit("game:state-update", {
       activeVehicleId: vehicleId,
       currentGear: vehicle.currentGear,
       hazardTokens: vehicle.hazardTokens,
@@ -249,20 +254,27 @@ export default class RaceScene extends Phaser.Scene {
     });
   }
 
-  private handleShiftGear({ vehicleId, direction }: { vehicleId: string; direction: 'up' | 'down' }) {
+  private handleShiftGear({
+    vehicleId,
+    direction,
+  }: {
+    vehicleId: string;
+    direction: "up" | "down";
+  }) {
     if (!this.gameState) return;
 
     const vehicle = this.gameState.vehicles.find((v) => v.id === vehicleId);
     if (!vehicle) return;
 
-    const newGear = direction === 'up' 
-      ? Math.min(vehicle.currentGear + 1, vehicle.type.maxGear)
-      : Math.max(vehicle.currentGear - 1, 1);
+    const newGear =
+      direction === "up"
+        ? Math.min(vehicle.currentGear + 1, vehicle.type.maxGear)
+        : Math.max(vehicle.currentGear - 1, 1);
 
     vehicle.currentGear = newGear;
     this.gameState.currentGear = newGear;
 
-    eventBus.emit('game:gear-changed', { vehicleId, newGear });
+    eventBus.emit("game:gear-changed", { vehicleId, newGear });
   }
 
   private handlePlayerAction(action: Action) {
@@ -278,10 +290,10 @@ export default class RaceScene extends Phaser.Scene {
 
     // Handle different action types
     switch (action.type) {
-      case 'move':
+      case "move":
         this.handleMoveAction(activeVehicle, sprite, action);
         break;
-      case 'end-turn':
+      case "end-turn":
         this.handleEndTurn();
         break;
     }
@@ -295,13 +307,13 @@ export default class RaceScene extends Phaser.Scene {
     // Simple movement based on action
     const moveDistance = vehicle.currentGear * 20;
 
-    if (action.id === 'move-straight') {
+    if (action.id === "move-straight") {
       sprite.x += moveDistance;
-    } else if (action.id === 'move-left') {
+    } else if (action.id === "move-left") {
       sprite.x += moveDistance * 0.7;
       sprite.y -= moveDistance * 0.5;
       sprite.rotation -= 15 * (Math.PI / 180);
-    } else if (action.id === 'move-right') {
+    } else if (action.id === "move-right") {
       sprite.x += moveDistance * 0.7;
       sprite.y += moveDistance * 0.5;
       sprite.rotation += 15 * (Math.PI / 180);
@@ -313,7 +325,7 @@ export default class RaceScene extends Phaser.Scene {
     vehicle.hasMoved = true;
 
     // Emit movement event
-    eventBus.emit('game:vehicle-moved', {
+    eventBus.emit("game:vehicle-moved", {
       vehicleId: vehicle.id,
       position: vehicle.position,
       rotation: vehicle.rotation,
@@ -322,7 +334,7 @@ export default class RaceScene extends Phaser.Scene {
 
   private handleEndTurn() {
     // For now, just log
-    console.log('End turn requested');
+    console.log("End turn requested");
   }
 
   private handlePause() {
@@ -345,11 +357,11 @@ export default class RaceScene extends Phaser.Scene {
 
   destroy() {
     // Clean up event listeners
-    eventBus.off('game:start', this.handleGameStart);
-    eventBus.off('player:select-vehicle', this.handleSelectVehicle);
-    eventBus.off('player:shift-gear', this.handleShiftGear);
-    eventBus.off('player:action', this.handlePlayerAction);
-    eventBus.off('game:pause', this.handlePause);
-    eventBus.off('game:resume', this.handleResume);
+    eventBus.off("game:start", this.handleGameStart);
+    eventBus.off("player:select-vehicle", this.handleSelectVehicle);
+    eventBus.off("player:shift-gear", this.handleShiftGear);
+    eventBus.off("player:action", this.handlePlayerAction);
+    eventBus.off("game:pause", this.handlePause);
+    eventBus.off("game:resume", this.handleResume);
   }
 }

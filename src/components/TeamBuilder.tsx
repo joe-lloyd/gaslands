@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { saveTeam, getTeamById, setCurrentTeam, deleteTeam } from "../storage";
 import { SPONSORS } from "../data/sponsors";
-import { ALL_VEHICLES } from "../data/vehicles";
-import type { Team, Vehicle, Sponsor } from "../types";
+import type { Team, Vehicle } from "../types";
 import VehicleBuilder from "./VehicleBuilder";
 import "./TeamBuilder.css";
 
@@ -244,22 +243,96 @@ function TeamBuilder() {
                       <span className="stat-label">Max Gear:</span>
                       <span className="stat-value">{vehicle.type.maxGear}</span>
                     </div>
+                    <div className="stat">
+                      <span className="stat-label">Crew:</span>
+                      <span className="stat-value">{vehicle.type.crew}</span>
+                    </div>
+                    <div className="stat">
+                      <span className="stat-label">Weight:</span>
+                      <span className="stat-value">{vehicle.type.weight}</span>
+                    </div>
                   </div>
 
-                  <div className="vehicle-loadout">
-                    <div className="loadout-item">
-                      <span className="label">Weapons:</span>
-                      <span className="value">{vehicle.weapons.length}</span>
+                  {vehicle.type.specialRules &&
+                    vehicle.type.specialRules.length > 0 && (
+                      <div className="vehicle-special-rules">
+                        <span className="special-rules-label">
+                          Special Rules:
+                        </span>
+                        <div className="special-rules-list">
+                          {vehicle.type.specialRules.map((rule, idx) => (
+                            <span key={idx} className="special-rule-tag">
+                              {rule}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                  {vehicle.weapons.length > 0 && (
+                    <div className="vehicle-weapons-detail">
+                      <span className="weapons-label">Weapons:</span>
+                      <div className="weapons-detail-list">
+                        {vehicle.weapons.map((wm, idx) => (
+                          <div key={idx} className="weapon-detail-item">
+                            <div className="weapon-detail-header">
+                              <span className="weapon-detail-name">
+                                {wm.weapon.name}
+                              </span>
+                              <span className="weapon-detail-facing">
+                                {wm.facing}
+                              </span>
+                            </div>
+                            <div className="weapon-detail-stats">
+                              <span>
+                                {wm.weapon.attackDice} @ {wm.weapon.range}
+                              </span>
+                              {wm.weapon.specialRules &&
+                                wm.weapon.specialRules.length > 0 && (
+                                  <span className="weapon-special-rules">
+                                    {wm.weapon.specialRules.join(", ")}
+                                  </span>
+                                )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <div className="loadout-item">
-                      <span className="label">Upgrades:</span>
-                      <span className="value">{vehicle.upgrades.length}</span>
+                  )}
+
+                  {vehicle.upgrades.length > 0 && (
+                    <div className="vehicle-upgrades">
+                      <span className="upgrades-label">Upgrades:</span>
+                      <div className="upgrades-tags">
+                        {vehicle.upgrades.map((upgrade, idx) => (
+                          <span
+                            key={idx}
+                            className="upgrade-tag"
+                            title={upgrade.description}
+                          >
+                            {upgrade.name}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="loadout-item">
-                      <span className="label">Perks:</span>
-                      <span className="value">{vehicle.perks.length}</span>
+                  )}
+
+                  {vehicle.perks.length > 0 && (
+                    <div className="vehicle-perks">
+                      <span className="perks-label">Perks:</span>
+                      <div className="perks-tags">
+                        {vehicle.perks.map((perk, idx) => (
+                          <span
+                            key={idx}
+                            className="perk-tag"
+                            title={perk.description}
+                          >
+                            {perk.name}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="vehicle-cost">
                     <div className="cost-item">

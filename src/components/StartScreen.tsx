@@ -37,51 +37,51 @@ function StartScreen() {
               Start Game
             </button>
           )}
+        </div>
+      </div>
 
-          <div className="teams-list">
-            <h3>Saved Teams ({teams.length})</h3>
-            {teams.length === 0 ? (
-              <p className="no-teams">No teams yet. Build your first crew!</p>
-            ) : (
-              <div className="team-cards">
-                {teams.map((team) => (
-                  <div
-                    key={team.id}
-                    className="team-card"
-                    onClick={() => navigate(`/team-builder/${team.id}`)}
-                  >
-                    <div className="team-card-header">
-                      <h4>{team.name}</h4>
-                      <span className="team-sponsor">
-                        {team.sponsor?.name || "No Sponsor"}
+      <div className="container teams-list-container">
+        <div className="teams-list fade-in">
+          <h3>Saved Teams ({teams.length})</h3>
+          {teams.length === 0 ? (
+            <p className="no-teams">No teams yet. Build your first crew!</p>
+          ) : (
+            <div className="team-cards">
+              {teams.map((team) => (
+                <div
+                  key={team.id}
+                  className="team-card"
+                  onClick={() => navigate(`/team-builder/${team.id}`)}
+                >
+                  <div className="team-card-header">
+                    <h4>{team.name}</h4>
+                    <span className="team-sponsor">
+                      {team.sponsor?.name || "No Sponsor"}
+                    </span>
+                  </div>
+                  <div className="team-card-body">
+                    <div className="team-stat">
+                      <span className="stat-label">Vehicles:</span>
+                      <span className="stat-value">{team.vehicles.length}</span>
+                    </div>
+                    <div className="team-stat">
+                      <span className="stat-label">Cans Used:</span>
+                      <span className="stat-value">
+                        {team.totalCans} / {team.canBudget}
                       </span>
                     </div>
-                    <div className="team-card-body">
-                      <div className="team-stat">
-                        <span className="stat-label">Vehicles:</span>
-                        <span className="stat-value">
-                          {team.vehicles.length}
-                        </span>
-                      </div>
-                      <div className="team-stat">
-                        <span className="stat-label">Cans Used:</span>
-                        <span className="stat-value">
-                          {team.totalCans} / {team.canBudget}
-                        </span>
-                      </div>
-                    </div>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
+      </div>
 
-        <div className="footer fade-in">
-          <p className="credits">
-            A game of vehicular mayhem in the post-apocalyptic wasteland
-          </p>
-        </div>
+      <div className="footer fade-in">
+        <p className="credits">
+          A game of vehicular mayhem in the post-apocalyptic wasteland
+        </p>
       </div>
     </div>
   );

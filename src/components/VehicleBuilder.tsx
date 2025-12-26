@@ -1,12 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ALL_VEHICLES } from "../data/vehicles";
-import { ALL_WEAPONS } from "../data/weapons";
+import { getWeaponsForSponsor } from "../data/weapons";
+import { getUpgradesForSponsor } from "../data/upgrades";
+import { getPerksByClasses } from "../data/perks";
 import type {
   Vehicle,
   VehicleType,
   WeaponMount,
   Sponsor,
   WeaponFacing,
+  Perk,
+  Upgrade,
 } from "../types";
 import "./VehicleBuilder.css";
 
@@ -30,16 +34,26 @@ function VehicleBuilder({
     vehicle?.type || null
   );
   const [weapons, setWeapons] = useState<WeaponMount[]>(vehicle?.weapons || []);
+  const [upgrades, setUpgrades] = useState<Upgrade[]>(vehicle?.upgrades || []);
+  const [perks, setPerks] = useState<Perk[]>(vehicle?.perks || []);
   const [showWeaponSelector, setShowWeaponSelector] = useState(false);
+  const [showUpgradeSelector, setShowUpgradeSelector] = useState(false);
+  const [showPerkSelector, setShowPerkSelector] = useState(false);
 
   const calculateUsedSlots = (): number => {
-    return weapons.reduce((sum, wm) => sum + wm.weapon.buildSlots, 0);
+    const weaponSlots = weapons.reduce(
+      (sum, wm) => sum + wm.weapon.buildSlots,
+      0
+    );
+    const upgradeSlots = upgrades.reduce((sum, u) => sum + u.buildSlots, 0);
+    return weaponSlots + upgradeSlots;
   };
 
   const calculateTotalCost = (): number => {
     const typeCost = selectedType?.cost || 0;
     const weaponsCost = weapons.reduce((sum, wm) => sum + wm.weapon.cost, 0);
-    return typeCost + weaponsCost;
+    const upgradesCost = upgrades.reduce((sum, u) => sum + u.cost, 0);
+    return typeCost + weaponsCost + upgradesCost;
   };
 
   const usedBuildSlots = calculateUsedSlots();
@@ -49,7 +63,7 @@ function VehicleBuilder({
   const isOverBudget = totalCost > remainingCans + (vehicle?.totalCost || 0);
 
   const handleAddWeapon = (weaponName: string, facing: WeaponFacing) => {
-    const weapon = ALL_WEAPONS.find((w) => w.name === weaponName);
+    const weapon = availableWeapons.find((w) => w.name === weaponName);
     if (!weapon) return;
 
     if (weapon.buildSlots > availableSlots) {
@@ -63,6 +77,39 @@ function VehicleBuilder({
 
   const handleRemoveWeapon = (index: number) => {
     setWeapons(weapons.filter((_, i) => i !== index));
+  };
+
+  const handleAddPerk = (perk: Perk) => {
+    if (perks.length >= 3) {
+      alert("Maximum 3 perks per vehicle!");
+      return;
+    }
+
+    if (perks.some((p) => p.name === perk.name)) {
+      alert("This perk is already selected!");
+      return;
+    }
+
+    setPerks([...perks, perk]);
+    setShowPerkSelector(false);
+  };
+
+  const handleRemovePerk = (index: number) => {
+    setPerks(perks.filter((_, i) => i !== index));
+  };
+
+  const handleAddUpgrade = (upgrade: Upgrade) => {
+    if (upgrade.buildSlots > availableSlots) {
+      alert("Not enough build slots!");
+      return;
+    }
+
+    setUpgrades([...upgrades, upgrade]);
+    setShowUpgradeSelector(false);
+  };
+
+  const handleRemoveUpgrade = (index: number) => {
+    setUpgrades(upgrades.filter((_, i) => i !== index));
   };
 
   const handleSave = () => {
@@ -91,14 +138,19 @@ function VehicleBuilder({
       name,
       type: selectedType,
       weapons,
-      upgrades: vehicle?.upgrades || [],
-      perks: vehicle?.perks || [],
+      upgrades,
+      perks,
       totalCost,
       usedBuildSlots,
     };
 
     onSave(newVehicle);
   };
+
+  // Get available items based on sponsor
+  const availablePerks = sponsor ? getPerksByClasses(sponsor.perkClasses) : [];
+  const availableWeapons = getWeaponsForSponsor(sponsor?.name || null);
+  const availableUpgrades = getUpgradesForSponsor(sponsor?.name || null);
 
   return (
     <div className="vehicle-builder">
@@ -233,7 +285,7 @@ function VehicleBuilder({
               ) : (
                 <div className="weapon-selector">
                   <h4>Select Weapon & Facing</h4>
-                  {ALL_WEAPONS.map((weapon) => (
+                  {availableWeapons.map((weapon) => (
                     <div key={weapon.name} className="weapon-option">
                       <div className="weapon-details">
                         <strong>{weapon.name}</strong>
@@ -288,6 +340,177 @@ function VehicleBuilder({
                   <button
                     className="btn secondary"
                     onClick={() => setShowWeaponSelector(false)}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="card">
+              <h2>Perks</h2>
+
+              {!sponsor ? (
+                <p className="empty-message warning">
+                  Select a sponsor to unlock perks
+                </p>
+              ) : (
+                <>
+                  {perks.length === 0 ? (
+                    <p className="empty-message">No perks selected</p>
+                  ) : (
+                    <div className="perks-list">
+                      {perks.map((perk, index) => (
+                        <div key={index} className="perk-item">
+                          <div className="perk-info">
+                            <span className="perk-name">{perk.name}</span>
+                            <span className="perk-class">{perk.perkClass}</span>
+                          </div>
+                          <p className="perk-description">{perk.description}</p>
+                          <button
+                            className="btn-remove"
+                            onClick={() => handleRemovePerk(index)}
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="perk-count">
+                    {perks.length} / 3 perks selected
+                  </div>
+                  {!showPerkSelector ? (
+                    <button
+                      className="btn secondary"
+                      onClick={() => setShowPerkSelector(true)}
+                      disabled={perks.length >= 3}
+                    >
+                      + Add Perk
+                    </button>
+                  ) : (
+                    <div className="perk-selector">
+                      <h4>Select Perk</h4>
+                      <p className="perk-selector-info">
+                        Available from: {sponsor.perkClasses.join(", ")}
+                      </p>
+                      <div className="perk-options">
+                        {availablePerks.map((perk) => {
+                          const isSelected = perks.some(
+                            (p) => p.name === perk.name
+                          );
+                          return (
+                            <div
+                              key={perk.name}
+                              className={`perk-option ${
+                                isSelected ? "disabled" : ""
+                              }`}
+                            >
+                              <div className="perk-option-header">
+                                <strong>{perk.name}</strong>
+                                <span className="perk-class-badge">
+                                  {perk.perkClass}
+                                </span>
+                              </div>
+                              <p className="perk-option-description">
+                                {perk.description}
+                              </p>
+                              <button
+                                className="btn-select"
+                                onClick={() => handleAddPerk(perk)}
+                                disabled={isSelected}
+                              >
+                                {isSelected ? "Selected" : "Select"}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <button
+                        className="btn secondary"
+                        onClick={() => setShowPerkSelector(false)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  )}
+                  \
+                </>
+              )}
+            </div>
+
+            <div className="card">
+              <h2>Upgrades</h2>
+
+              {upgrades.length === 0 ? (
+                <p className="empty-message">No upgrades installed</p>
+              ) : (
+                <div className="upgrades-list">
+                  {upgrades.map((upgrade, index) => (
+                    <div key={index} className="upgrade-item">
+                      <div className="upgrade-info">
+                        <span className="upgrade-name">{upgrade.name}</span>
+                        <span className="upgrade-cost">
+                          {upgrade.buildSlots} slots, {upgrade.cost} cans
+                        </span>
+                      </div>
+                      <p className="upgrade-description">
+                        {upgrade.description}
+                      </p>
+                      <button
+                        className="btn-remove"
+                        onClick={() => handleRemoveUpgrade(index)}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {!showUpgradeSelector ? (
+                <button
+                  className="btn secondary"
+                  onClick={() => setShowUpgradeSelector(true)}
+                  disabled={!selectedType}
+                >
+                  + Add Upgrade
+                </button>
+              ) : (
+                <div className="upgrade-selector">
+                  <h4>Select Upgrade</h4>
+                  {sponsor?.name === "Mishkin" && (
+                    <p className="upgrade-selector-info">
+                      ⚡ Electrical upgrades available
+                    </p>
+                  )}
+                  <div className="upgrade-options">
+                    {availableUpgrades.map((upgrade) => (
+                      <div key={upgrade.name} className="upgrade-option">
+                        <div className="upgrade-option-header">
+                          <strong>{upgrade.name}</strong>
+                          <span className="upgrade-cost-badge">
+                            {upgrade.buildSlots} slots, {upgrade.cost} cans
+                          </span>
+                        </div>
+                        <p className="upgrade-option-description">
+                          {upgrade.description}
+                        </p>
+                        <button
+                          className="btn-select"
+                          onClick={() => handleAddUpgrade(upgrade)}
+                          disabled={upgrade.buildSlots > availableSlots}
+                        >
+                          {upgrade.buildSlots > availableSlots
+                            ? "Not enough slots"
+                            : "Select"}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  <button
+                    className="btn secondary"
+                    onClick={() => setShowUpgradeSelector(false)}
                   >
                     Cancel
                   </button>
